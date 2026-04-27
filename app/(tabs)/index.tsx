@@ -1,98 +1,158 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
-
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+import React from "react";
+import { router } from "expo-router";
+import {
+  SafeAreaView,
+  Text,
+  StyleSheet,
+  ScrollView,
+  View,
+  TouchableOpacity,
+} from "react-native";
 
 export default function HomeScreen() {
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+    <SafeAreaView style={styles.container}>
+      <ScrollView showsVerticalScrollIndicator={false}>
+        <Text style={styles.heading}>🌾 Farmer Utility App</Text>
+        <Text style={styles.subheading}>
+          Welcome Farmer • Bareilly, UP
+        </Text>
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+        {/* Top Stats */}
+        <View style={styles.row}>
+          <View style={styles.smallCard}>
+            <Text style={styles.icon}>☀️</Text>
+            <Text style={styles.value}>34°C</Text>
+            <Text style={styles.label}>Today Temp</Text>
+          </View>
+
+          <View style={styles.smallCard}>
+            <Text style={styles.icon}>💰</Text>
+            <Text style={styles.value}>₹2450</Text>
+            <Text style={styles.label}>Wheat Rate</Text>
+          </View>
+        </View>
+
+        {/* Alerts */}
+        <View style={styles.card}>
+          <Text style={styles.cardTitle}>🚨 Important Alerts</Text>
+          <Text style={styles.cardText}>
+            🌧 Rain chance today. Avoid irrigation.
+          </Text>
+          <Text style={styles.cardText}>
+            ☀️ High heat today. Water crops in evening.
+          </Text>
+        </View>
+
+        {/* Tip */}
+        <View style={styles.card}>
+          <Text style={styles.cardTitle}>📢 Daily Crop Tip</Text>
+          <Text style={styles.cardText}>
+            Apply fertilizer only when soil has moisture.
+          </Text>
+        </View>
+
+        <Text style={styles.footer}>
+          Made for Indian Farmers 🇮🇳
+        </Text>
+      </ScrollView>
+
+      {/* Floating AI Button */}
+      <TouchableOpacity
+        style={styles.fab}
+        onPress={() => router.push("/ai")}
+        activeOpacity={0.8}
+      >
+        <Text style={styles.fabText}>🤖</Text>
+      </TouchableOpacity>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
+  container: {
+    flex: 1,
+    backgroundColor: "#f4fff2",
+    padding: 18,
   },
-  stepContainer: {
-    gap: 8,
+  heading: {
+    fontSize: 30,
+    fontWeight: "bold",
+    color: "green",
+    marginTop: 10,
+    marginLeft:5
+  },
+  subheading: {
+    fontSize: 16,
+    color: "#666",
+    marginBottom: 20,
+    marginLeft:40
+  },
+  row: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    marginBottom: 15,
+  },
+  smallCard: {
+    backgroundColor: "white",
+    width: "48%",
+    padding: 18,
+    borderRadius: 16,
+    alignItems: "center",
+    elevation: 3,
+  },
+  icon: {
+    fontSize: 26,
+    marginBottom: 6,
+  },
+  value: {
+    fontSize: 24,
+    fontWeight: "bold",
+    color: "green",
+  },
+  label: {
+    color: "#666",
+    marginTop: 5,
+  },
+  card: {
+    backgroundColor: "white",
+    padding: 18,
+    borderRadius: 16,
+    marginBottom: 15,
+    elevation: 3,
+  },
+  cardTitle: {
+    fontSize: 22,
+    fontWeight: "bold",
+    marginBottom: 10,
+    color: "green",
+  },
+  cardText: {
+    fontSize: 16,
+    color: "#444",
     marginBottom: 8,
+    lineHeight: 22,
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  footer: {
+    textAlign: "center",
+    marginTop: 10,
+    marginBottom: 100,
+    color: "#666",
+  },
+
+  fab: {
+    position: "absolute",
+    right: 20,
+    bottom: 95,
+    width: 64,
+    height: 64,
+    borderRadius: 32,
+    backgroundColor: "#2ecc71",
+    justifyContent: "center",
+    alignItems: "center",
+    elevation: 10,
+  },
+  fabText: {
+    fontSize: 30,
   },
 });
